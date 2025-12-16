@@ -13,214 +13,190 @@ class _FeedbackPageState extends State<FeedbackPage> {
 
   int _rating = 1;
 
+  // ================= SUBMIT =================
+  void _submitFeedback() {
+    final name = _nameController.text.trim();
+    final content = _contentController.text.trim();
+
+    if (content.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Vui lòng nhập nội dung góp ý')),
+      );
+      return;
+    }
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('Cảm ơn ${name.isEmpty ? 'bạn' : name}!')),
+    );
+
+    _nameController.clear();
+    _contentController.clear();
+    setState(() => _rating = 1);
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xfff4f4f4),
-
-      // ---------------- APPBAR ----------------
       appBar: AppBar(
         centerTitle: true,
         elevation: 0,
+        backgroundColor: Colors.transparent,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios_new),
-          color: Colors.white,
+          icon: const Icon(Icons.arrow_back_ios_new, color: Colors.white),
           onPressed: () => Navigator.pop(context),
         ),
-        title: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: const [
-            Icon(Icons.feedback, color: Colors.white),
-            SizedBox(width: 8),
-            Text(
-              'Gửi phản hồi',
-              style: TextStyle(
-                color: Colors.white,
-                fontWeight: FontWeight.bold,
-                fontSize: 18,
-                letterSpacing: 0.4,
-              ),
-            ),
-          ],
+        title: const Text(
+          'Gửi phản hồi',
+          style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
         ),
-        flexibleSpace: Container(
-          decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              colors: [
-                Colors.redAccent,
-                Color(0xfff06292), // hồng nhạt
-              ],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-            ),
-          ),
+        flexibleSpace: Stack(
+          fit: StackFit.expand,
+          children: [
+            Image.asset('assets/appbar.jpg', fit: BoxFit.cover),
+            Container(color: Colors.black.withOpacity(0.45)),
+          ],
         ),
       ),
 
-      // ---------------- BODY ----------------
-      body: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // ----------- HỌ TÊN ------------
-            const Text(
-              "Họ tên",
-              style: TextStyle(fontSize: 15, color: Colors.black87),
-            ),
-            const SizedBox(height: 6),
-            TextField(
-              controller: _nameController,
-              decoration: InputDecoration(
-                hintText: "Nhập họ tên",
-                prefixIcon: const Icon(Icons.person, color: Colors.grey),
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(8),
-                ),
-              ),
-            ),
+      body: Stack(
+        children: [
+          Positioned.fill(
+            child: Image.asset('assets/background.jpg', fit: BoxFit.cover),
+          ),
+          Positioned.fill(
+            child: Container(color: Colors.black.withOpacity(0.65)),
+          ),
 
-            const SizedBox(height: 18),
-
-            // ----------- ĐÁNH GIÁ SAO ------------
-            const Text(
-              "Đánh giá (1 - 5 sao)",
-              style: TextStyle(fontSize: 15, color: Colors.black87),
-            ),
-            const SizedBox(height: 6),
-
-            Container(
-              decoration: BoxDecoration(
-                border: Border.all(color: Colors.black38),
-                borderRadius: BorderRadius.circular(8),
-              ),
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              child: DropdownButton<int>(
-                value: _rating,
-                underline: const SizedBox(),
-                isExpanded: true,
-
-                selectedItemBuilder: (context) {
-                  return [
-                    for (int i = 1; i <= 5; i++)
-                      Row(
-                        children: [
-                          const Icon(Icons.star, color: Colors.grey),
-                          const SizedBox(width: 10),
-                          Text("$i sao"),
-                        ],
-                      ),
-                  ];
-                },
-
-                items: [
-                  for (int i = 1; i <= 5; i++)
-                    DropdownMenuItem(
-                      value: i,
-                      child: Row(
-                        children: [
-                          const Icon(Icons.star, color: Colors.grey),
-                          const SizedBox(width: 10),
-                          Text("$i sao"),
-                        ],
-                      ),
+          Center(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(20),
+              child: Container(
+                constraints: const BoxConstraints(maxWidth: 480),
+                padding: const EdgeInsets.all(24),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(22),
+                  boxShadow: const [
+                    BoxShadow(
+                      color: Colors.black38,
+                      blurRadius: 24,
+                      offset: Offset(0, 10),
                     ),
-                ],
-
-                onChanged: (value) {
-                  setState(() {
-                    _rating = value!;
-                  });
-                },
-              ),
-            ),
-
-            const SizedBox(height: 18),
-
-            // ----------- NỘI DUNG GÓP Ý ------------
-            const Text(
-              "Nội dung góp ý",
-              style: TextStyle(fontSize: 15, color: Colors.black87),
-            ),
-            const SizedBox(height: 6),
-
-            Container(
-              decoration: BoxDecoration(
-                border: Border.all(color: Colors.black38),
-                borderRadius: BorderRadius.circular(8),
-              ),
-              padding: const EdgeInsets.all(8),
-              child: Row(
-                children: [
-                  const Icon(Icons.comment, color: Colors.grey),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: TextField(
-                      controller: _contentController,
-                      maxLines: 4,
-                      decoration: const InputDecoration(
-                        hintText: "Nhập nội dung góp ý",
-                        border: InputBorder.none,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-
-            const SizedBox(height: 25),
-
-            // ----------- NÚT GỬI PHẢN HỒI ------------
-            Center(
-              child: SizedBox(
-                width: 170,
-                height: 45,
-                child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.redAccent,
-                  ),
-                  onPressed: () {
-                    String name = _nameController.text.trim();
-                    String content = _contentController.text.trim();
-
-                    if (content.isEmpty) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text("Vui lòng nhập góp ý!"),
-                          duration: Duration(seconds: 2),
-                        ),
-                      );
-                      return;
-                    }
-
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        content: Text("Cảm ơn $name đã góp ý!"),
-                        duration: const Duration(seconds: 2),
-                      ),
-                    );
-                  },
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: const [
-                      Icon(Icons.send, color: Colors.white),
-                      SizedBox(width: 8),
-                      Text(
-                        'Gửi phản hồi',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 15,
-                        ),
-                      ),
-                    ],
-                  ),
+                  ],
                 ),
+                child: _buildFeedbackForm(),
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
+
+  // ================= FORM =================
+  Widget _buildFeedbackForm() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const Center(
+          child: Text(
+            'GỬI PHẢN HỒI',
+            style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+          ),
+        ),
+        const SizedBox(height: 24),
+
+        const Text('Họ tên'),
+        const SizedBox(height: 6),
+        TextField(
+          controller: _nameController,
+          decoration: inputStyle(hint: 'Nhập họ tên', icon: Icons.person),
+        ),
+
+        const SizedBox(height: 18),
+
+        const Text('Đánh giá'),
+        const SizedBox(height: 6),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          decoration: boxStyle(),
+          child: DropdownButton<int>(
+            value: _rating,
+            isExpanded: true,
+            underline: const SizedBox(),
+            items: List.generate(
+              5,
+              (i) => DropdownMenuItem(
+                value: i + 1,
+                child: Row(
+                  children: [
+                    const Icon(Icons.star, color: Colors.amber),
+                    const SizedBox(width: 8),
+                    Text('${i + 1} sao'),
+                  ],
+                ),
+              ),
+            ),
+            onChanged: (v) => setState(() => _rating = v!),
+          ),
+        ),
+
+        const SizedBox(height: 18),
+
+        const Text('Nội dung góp ý'),
+        const SizedBox(height: 6),
+        TextField(
+          controller: _contentController,
+          maxLines: 4,
+          decoration: inputStyle(
+            hint: 'Nhập nội dung góp ý',
+            icon: Icons.comment,
+          ),
+        ),
+
+        const SizedBox(height: 28),
+
+        SizedBox(
+          width: double.infinity,
+          height: 48,
+          child: ElevatedButton.icon(
+            icon: const Icon(Icons.send),
+            label: const Text(
+              'Gửi phản hồi',
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+            ),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.redAccent,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(30),
+              ),
+            ),
+            onPressed: _submitFeedback,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+// ================= STYLE HELPERS =================
+InputDecoration inputStyle({required String hint, required IconData icon}) {
+  return InputDecoration(
+    hintText: hint,
+    prefixIcon: Icon(icon),
+    filled: true,
+    fillColor: Colors.grey.shade100,
+    border: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(12),
+      borderSide: BorderSide.none,
+    ),
+  );
+}
+
+BoxDecoration boxStyle() {
+  return BoxDecoration(
+    color: Colors.grey.shade100,
+    borderRadius: BorderRadius.circular(12),
+  );
 }

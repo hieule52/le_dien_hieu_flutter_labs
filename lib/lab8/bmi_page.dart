@@ -56,151 +56,183 @@ class _BmiPageState extends State<BmiPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xffe8f5e9),
       appBar: AppBar(
         centerTitle: true,
         elevation: 0,
+        backgroundColor: Colors.transparent,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios_new),
-          color: Colors.white,
+          icon: const Icon(Icons.arrow_back_ios_new, color: Colors.white),
           onPressed: () => Navigator.pop(context),
         ),
-        title: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: const [
-            Icon(Icons.monitor_heart, color: Colors.white),
-            SizedBox(width: 8),
-            Text(
-              'Tính chỉ số BMI',
-              style: TextStyle(
-                color: Colors.white,
-                fontWeight: FontWeight.bold,
-                fontSize: 18,
-                letterSpacing: 0.4,
-              ),
-            ),
-          ],
+        title: const Text(
+          'Tính chỉ số BMI',
+          style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
         ),
-        flexibleSpace: Container(
-          decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              colors: [
-                Color(0xff009688), // teal
-                Color(0xff26a69a),
-              ],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-            ),
-          ),
+        flexibleSpace: Stack(
+          fit: StackFit.expand,
+          children: [
+            Image.asset('assets/appbar.jpg', fit: BoxFit.cover),
+            Container(color: Colors.black.withOpacity(0.45)),
+          ],
         ),
       ),
 
-      body: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const SizedBox(height: 10),
-            // Chiều cao
-            Align(
-              alignment: Alignment.centerLeft,
-              child: Text(
-                "Chiều cao (cm)",
-                style: TextStyle(color: Colors.grey[700]),
-              ),
-            ),
-            const SizedBox(height: 4),
+      body: Stack(
+        children: [
+          // ===== BACKGROUND IMAGE =====
+          Positioned.fill(
+            child: Image.asset('assets/background.jpg', fit: BoxFit.cover),
+          ),
 
-            TextField(
-              controller: _heightController,
-              keyboardType: const TextInputType.numberWithOptions(
-                decimal: true,
-              ),
-              decoration: InputDecoration(
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(6),
+          // ===== DARK OVERLAY =====
+          Positioned.fill(
+            child: Container(color: Colors.black.withOpacity(0.55)),
+          ),
+
+          // ===== CONTENT =====
+          Center(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(20),
+              child: Container(
+                constraints: const BoxConstraints(maxWidth: 420),
+                padding: const EdgeInsets.all(24),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(20),
+                  boxShadow: const [
+                    BoxShadow(
+                      color: Colors.black38,
+                      blurRadius: 20,
+                      offset: Offset(0, 8),
+                    ),
+                  ],
                 ),
-              ),
-            ),
-
-            const SizedBox(height: 16),
-
-            // Cân nặng
-            Align(
-              alignment: Alignment.centerLeft,
-              child: Text(
-                "Cân nặng (kg)",
-                style: TextStyle(color: Colors.grey[700]),
-              ),
-            ),
-            const SizedBox(height: 4),
-
-            TextField(
-              controller: _weightController,
-              keyboardType: const TextInputType.numberWithOptions(
-                decimal: true,
-              ),
-              decoration: InputDecoration(
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(6),
-                ),
-              ),
-            ),
-
-            const SizedBox(height: 20),
-
-            // Nút tính BMI
-            Center(
-              child: SizedBox(
-                width: 150,
-                height: 45,
-                child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xff009688),
-                  ),
-                  onPressed: _calculateBMI,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: const [
-                      Icon(Icons.calculate, color: Colors.white, size: 20),
-                      SizedBox(width: 6),
-                      Text(
-                        'Tính BMI',
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // ===== TITLE =====
+                    const Center(
+                      child: Text(
+                        'TÍNH CHỈ SỐ BMI',
                         style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 16,
+                          fontSize: 20,
                           fontWeight: FontWeight.bold,
+                          letterSpacing: 1,
+                        ),
+                      ),
+                    ),
+
+                    const SizedBox(height: 24),
+
+                    // ===== HEIGHT =====
+                    const Text(
+                      "Chiều cao (cm)",
+                      style: TextStyle(fontWeight: FontWeight.w600),
+                    ),
+                    const SizedBox(height: 6),
+                    TextField(
+                      controller: _heightController,
+                      keyboardType: const TextInputType.numberWithOptions(
+                        decimal: true,
+                      ),
+                      decoration: InputDecoration(
+                        prefixIcon: const Icon(Icons.height),
+                        hintText: 'Ví dụ: 170',
+                        filled: true,
+                        fillColor: Colors.grey.shade100,
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(12),
+                          borderSide: BorderSide.none,
+                        ),
+                      ),
+                    ),
+
+                    const SizedBox(height: 16),
+
+                    // ===== WEIGHT =====
+                    const Text(
+                      "Cân nặng (kg)",
+                      style: TextStyle(fontWeight: FontWeight.w600),
+                    ),
+                    const SizedBox(height: 6),
+                    TextField(
+                      controller: _weightController,
+                      keyboardType: const TextInputType.numberWithOptions(
+                        decimal: true,
+                      ),
+                      decoration: InputDecoration(
+                        prefixIcon: const Icon(Icons.monitor_weight),
+                        hintText: 'Ví dụ: 65',
+                        filled: true,
+                        fillColor: Colors.grey.shade100,
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(12),
+                          borderSide: BorderSide.none,
+                        ),
+                      ),
+                    ),
+
+                    const SizedBox(height: 24),
+
+                    // ===== BUTTON =====
+                    SizedBox(
+                      width: double.infinity,
+                      height: 48,
+                      child: ElevatedButton.icon(
+                        onPressed: _calculateBMI,
+                        icon: const Icon(Icons.calculate),
+                        label: const Text(
+                          'Tính BMI',
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: const Color(0xff009688),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(30),
+                          ),
+                        ),
+                      ),
+                    ),
+
+                    const SizedBox(height: 20),
+
+                    // ===== RESULT =====
+                    if (_bmi != null) ...[
+                      const Divider(height: 32),
+                      Center(
+                        child: Column(
+                          children: [
+                            Text(
+                              "BMI: ${_bmi!.toStringAsFixed(2)}",
+                              style: TextStyle(
+                                fontSize: 22,
+                                fontWeight: FontWeight.bold,
+                                color: _textColor,
+                              ),
+                            ),
+                            const SizedBox(height: 6),
+                            Text(
+                              _category,
+                              style: TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w600,
+                                color: _textColor,
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     ],
-                  ),
+                  ],
                 ),
               ),
             ),
-
-            const SizedBox(height: 20),
-
-            if (_bmi != null) ...[
-              Text(
-                "Chỉ số BMI: ${_bmi!.toStringAsFixed(2)}",
-                style: TextStyle(
-                  color: _textColor,
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              const SizedBox(height: 6),
-              Text(
-                "Phân loại: $_category",
-                style: TextStyle(
-                  color: _textColor,
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ],
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

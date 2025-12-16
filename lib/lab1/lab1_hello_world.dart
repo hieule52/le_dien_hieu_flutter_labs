@@ -8,15 +8,9 @@ class Lab1HelloWorld extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
-        elevation: 4,
-        title: const Text(
-          'Lab 1 – Nhập môn Mobile',
-          style: TextStyle(
-            fontWeight: FontWeight.bold,
-            color: Colors.white,
-            letterSpacing: 0.5,
-          ),
-        ),
+        elevation: 0,
+        backgroundColor: Colors.transparent,
+
         leading: IconButton(
           icon: const Icon(
             Icons.arrow_back_ios_new,
@@ -25,14 +19,25 @@ class Lab1HelloWorld extends StatelessWidget {
           ),
           onPressed: () => Navigator.pop(context),
         ),
-        flexibleSpace: Container(
-          decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              colors: [Colors.blue, Colors.indigo],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-            ),
+
+        title: const Text(
+          'Lab 1 – Nhập môn Mobile',
+          style: TextStyle(
+            fontWeight: FontWeight.bold,
+            color: Colors.white,
+            letterSpacing: 0.5,
           ),
+        ),
+
+        flexibleSpace: Stack(
+          fit: StackFit.expand,
+          children: [
+            // ===== BACKGROUND IMAGE =====
+            Image.asset('assets/appbar.jpg', fit: BoxFit.cover),
+
+            // ===== DARK OVERLAY (để chữ nổi) =====
+            Container(color: Colors.black.withOpacity(0.45)),
+          ],
         ),
       ),
 

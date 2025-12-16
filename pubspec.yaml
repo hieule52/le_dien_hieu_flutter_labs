@@ -66,6 +66,8 @@ flutter:
     - assets/no_image.png
     - assets/avatar.png
     - assets/dev.gif
+    - assets/background.jpg
+    - assets/appbar.jpg
 
   # To add assets to your application, add an assets section, like this:
   # assets:

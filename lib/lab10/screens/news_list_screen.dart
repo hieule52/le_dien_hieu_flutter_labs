@@ -24,37 +24,38 @@ class _NewsListScreenState extends State<NewsListScreen> {
       appBar: AppBar(
         centerTitle: true,
         elevation: 0,
+        backgroundColor: Colors.transparent,
+
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios_new),
-          color: Colors.white,
+          icon: const Icon(
+            Icons.arrow_back_ios_new,
+            color: Colors.white,
+            size: 20,
+          ),
           onPressed: () => Navigator.pop(context),
         ),
-        title: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: const [
-            Icon(Icons.newspaper, color: Colors.white),
-            SizedBox(width: 8),
-            Text(
-              'Tin tức',
-              style: TextStyle(
-                color: Colors.white,
-                fontWeight: FontWeight.bold,
-                fontSize: 18,
-                letterSpacing: 0.4,
-              ),
-            ),
-          ],
-        ),
-        flexibleSpace: Container(
-          decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              colors: [Colors.blue, Colors.indigo],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-            ),
+
+        title: const Text(
+          'Tin tức',
+          style: TextStyle(
+            fontWeight: FontWeight.bold,
+            color: Colors.white,
+            letterSpacing: 0.5,
           ),
         ),
+
+        flexibleSpace: Stack(
+          fit: StackFit.expand,
+          children: [
+            // ===== BACKGROUND IMAGE =====
+            Image.asset('assets/appbar.jpg', fit: BoxFit.cover),
+
+            // ===== DARK OVERLAY (để chữ nổi) =====
+            Container(color: Colors.black.withOpacity(0.45)),
+          ],
+        ),
       ),
+
       body: FutureBuilder<List<Article>>(
         future: newsFuture,
         builder: (context, snapshot) {

@@ -8,134 +8,141 @@ class RegisterForm extends StatefulWidget {
 }
 
 class _RegisterFormState extends State<RegisterForm> {
-  // Key để quản lý Form, dùng để validate()
   final _formKey = GlobalKey<FormState>();
 
-  // Controllers để lấy dữ liệu từ các ô nhập
-  final TextEditingController _nameController = TextEditingController();
-  final TextEditingController _emailController = TextEditingController();
-  final TextEditingController _passwordController = TextEditingController();
-  final TextEditingController _confirmPasswordController =
-      TextEditingController();
+  final _nameController = TextEditingController();
+  final _emailController = TextEditingController();
+  final _passwordController = TextEditingController();
+  final _confirmPasswordController = TextEditingController();
 
-  // Trạng thái ẩn/hiện mật khẩu
   bool _obscurePassword = true;
   bool _obscureConfirmPassword = true;
+
+  InputDecoration _inputStyle({
+    required String label,
+    required IconData icon,
+    Widget? suffixIcon,
+  }) {
+    return InputDecoration(
+      labelText: label,
+      prefixIcon: Icon(icon),
+      suffixIcon: suffixIcon,
+      filled: true,
+      fillColor: Colors.white.withOpacity(0.95),
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(14),
+        borderSide: BorderSide.none,
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     return Form(
-      key: _formKey, // Gắn key vào Form để validate
+      key: _formKey,
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.center,
+        mainAxisSize: MainAxisSize.min,
         children: [
-          // Khoảng cách phía trên form
-          const SizedBox(height: 120),
-
-          // ============================
-          // Ô nhập HỌ TÊN
-          // ============================
-          TextFormField(
-            controller: _nameController, // lấy giá trị người dùng nhập
-            decoration: InputDecoration(
-              labelText: "Họ tên", // tiêu đề trên ô
-              prefixIcon: const Icon(Icons.person), // icon đầu vào
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
+          // ===== TITLE =====
+          const Text(
+            'Tạo tài khoản',
+            style: TextStyle(
+              fontSize: 26,
+              fontWeight: FontWeight.bold,
+              color: Color.from(
+                alpha: 1,
+                red: 0.024,
+                green: 0.004,
+                blue: 0.004,
               ),
             ),
-            // Validate: không được bỏ trống
-            validator: (value) {
-              if (value == null || value.isEmpty) {
-                return "Vui lòng nhập họ tên";
-              }
-              return null;
-            },
+          ),
+          const SizedBox(height: 6),
+          const Text(
+            'Vui lòng điền đầy đủ thông tin',
+            style: TextStyle(
+              color: Color.from(
+                alpha: 1,
+                red: 0.024,
+                green: 0.004,
+                blue: 0.004,
+              ),
+            ),
           ),
 
-          const SizedBox(height: 20),
+          const SizedBox(height: 28),
 
-          // ============================
-          // Ô nhập EMAIL
-          // ============================
+          // ===== NAME =====
+          TextFormField(
+            controller: _nameController,
+            decoration: _inputStyle(label: 'Họ tên', icon: Icons.person),
+            validator: (value) =>
+                value == null || value.isEmpty ? 'Vui lòng nhập họ tên' : null,
+          ),
+
+          const SizedBox(height: 16),
+
+          // ===== EMAIL =====
           TextFormField(
             controller: _emailController,
-            decoration: InputDecoration(
-              labelText: "Email",
-              prefixIcon: const Icon(Icons.email),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-              ),
-            ),
+            keyboardType: TextInputType.emailAddress,
+            decoration: _inputStyle(label: 'Email', icon: Icons.email),
             validator: (value) {
-              // Không được để trống
               if (value == null || value.isEmpty) {
-                return "Vui lòng nhập email";
+                return 'Vui lòng nhập email';
               }
-              // Regex kiểm tra định dạng email
               if (!RegExp(r'^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$').hasMatch(value)) {
-                return "Email không hợp lệ";
+                return 'Email không hợp lệ';
               }
               return null;
             },
           ),
 
-          const SizedBox(height: 20),
+          const SizedBox(height: 16),
 
-          // ============================
-          // Ô nhập MẬT KHẨU
-          // ============================
+          // ===== PASSWORD =====
           TextFormField(
             controller: _passwordController,
-            obscureText: _obscurePassword, // ẩn/hiện mật khẩu
-            decoration: InputDecoration(
-              labelText: "Mật khẩu",
-              prefixIcon: const Icon(Icons.lock),
+            obscureText: _obscurePassword,
+            decoration: _inputStyle(
+              label: 'Mật khẩu',
+              icon: Icons.lock,
               suffixIcon: IconButton(
                 icon: Icon(
-                  // Đổi icon tùy theo trạng thái
                   _obscurePassword ? Icons.visibility : Icons.visibility_off,
-                  color: Colors.grey,
                 ),
                 onPressed: () {
-                  // Bật/tắt hiện mật khẩu
                   setState(() {
                     _obscurePassword = !_obscurePassword;
                   });
                 },
               ),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-              ),
             ),
             validator: (value) {
               if (value == null || value.isEmpty) {
-                return "Vui lòng nhập mật khẩu";
+                return 'Vui lòng nhập mật khẩu';
               }
               if (value.length < 6) {
-                return "Mật khẩu phải >= 6 ký tự";
+                return 'Mật khẩu phải ≥ 6 ký tự';
               }
               return null;
             },
           ),
 
-          const SizedBox(height: 20),
+          const SizedBox(height: 16),
 
-          // ============================
-          // Ô nhập XÁC NHẬN MẬT KHẨU
-          // ============================
+          // ===== CONFIRM PASSWORD =====
           TextFormField(
             controller: _confirmPasswordController,
             obscureText: _obscureConfirmPassword,
-            decoration: InputDecoration(
-              labelText: "Xác nhận mật khẩu",
-              prefixIcon: const Icon(Icons.lock_outline),
+            decoration: _inputStyle(
+              label: 'Xác nhận mật khẩu',
+              icon: Icons.lock_outline,
               suffixIcon: IconButton(
                 icon: Icon(
                   _obscureConfirmPassword
                       ? Icons.visibility
                       : Icons.visibility_off,
-                  color: Colors.grey,
                 ),
                 onPressed: () {
                   setState(() {
@@ -143,49 +150,44 @@ class _RegisterFormState extends State<RegisterForm> {
                   });
                 },
               ),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-              ),
             ),
             validator: (value) {
               if (value == null || value.isEmpty) {
-                return "Vui lòng xác nhận mật khẩu";
+                return 'Vui lòng xác nhận mật khẩu';
               }
-              // Kiểm tra khớp mật khẩu
               if (value != _passwordController.text) {
-                return "Mật khẩu không khớp";
+                return 'Mật khẩu không khớp';
               }
               return null;
             },
           ),
 
-          const SizedBox(height: 30),
+          const SizedBox(height: 28),
 
-          // ============================
-          // NÚT ĐĂNG KÝ
-          // ============================
+          // ===== REGISTER BUTTON =====
           SizedBox(
-            width: 200,
-            height: 45,
+            width: double.infinity,
             child: ElevatedButton.icon(
-              icon: const Icon(
-                Icons.person_add_alt,
-                size: 20,
-              ), // icon thêm người
-              label: const Text("Đăng ký"),
+              icon: const Icon(Icons.person_add_alt_1),
+              label: const Text(
+                'Đăng ký',
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+              ),
               style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.blue, // nền xanh
-                foregroundColor: Colors.white, // chữ trắng
+                padding: const EdgeInsets.symmetric(vertical: 14),
+                backgroundColor: Colors.indigo,
+                foregroundColor: Colors.white,
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(30), // bo tròn nút
+                  borderRadius: BorderRadius.circular(16),
                 ),
               ),
               onPressed: () {
-                // validate() chạy toàn bộ form
                 if (_formKey.currentState!.validate()) {
-                  // Hiện thông báo khi hợp lệ
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text("Đăng ký thành công!")),
+                    const SnackBar(
+                      content: Text('🎉 Đăng ký thành công!'),
+                      behavior: SnackBarBehavior.floating,
+                    ),
                   );
                 }
               },

@@ -48,15 +48,68 @@ class _CountdownTimerPageState extends State<CountdownTimerPage> {
   void _showTimeUpDialog() {
     showDialog(
       context: context,
-      builder: (_) => AlertDialog(
-        title: const Text('⏰ Hết thời gian!'),
-        content: const Text('Thời gian đếm ngược đã kết thúc.'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('OK'),
+      barrierDismissible: false,
+      builder: (context) => Dialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 28),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              // ICON
+              Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: Colors.green.withOpacity(0.15),
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(
+                  Icons.timer_off_rounded,
+                  size: 48,
+                  color: Colors.green,
+                ),
+              ),
+
+              const SizedBox(height: 20),
+
+              // TITLE
+              const Text(
+                'Hết thời gian!',
+                style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+              ),
+
+              const SizedBox(height: 10),
+
+              // CONTENT
+              const Text(
+                'Thời gian đếm ngược đã kết thúc.\nBạn có thể đặt lại để bắt đầu lại.',
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 15, color: Colors.black87),
+              ),
+
+              const SizedBox(height: 24),
+
+              // BUTTON
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton(
+                  onPressed: () => Navigator.pop(context),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.green,
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                  ),
+                  child: const Text(
+                    'OK',
+                    style: TextStyle(fontSize: 16, color: Colors.white),
+                  ),
+                ),
+              ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }
@@ -85,90 +138,145 @@ class _CountdownTimerPageState extends State<CountdownTimerPage> {
       appBar: AppBar(
         centerTitle: true,
         elevation: 0,
+        backgroundColor: Colors.transparent,
+
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios_new),
-          color: Colors.white,
+          icon: const Icon(
+            Icons.arrow_back_ios_new,
+            color: Colors.white,
+            size: 20,
+          ),
           onPressed: () => Navigator.pop(context),
         ),
-        title: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: const [
-            Icon(Icons.hourglass_bottom, color: Colors.white),
-            SizedBox(width: 8),
-            Text(
-              'Bộ đếm thời gian',
-              style: TextStyle(
-                color: Colors.white,
-                fontWeight: FontWeight.bold,
-                fontSize: 18,
-                letterSpacing: 0.4,
-              ),
-            ),
-          ],
-        ),
-        flexibleSpace: Container(
-          decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              colors: [
-                Color(0xff2193b0), // xanh dương
-                Color(0xff6dd5ed), // xanh nhạt
-              ],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-            ),
+
+        title: const Text(
+          'Bộ đếm thời gian',
+          style: TextStyle(
+            fontWeight: FontWeight.bold,
+            color: Colors.white,
+            letterSpacing: 0.5,
           ),
+        ),
+
+        flexibleSpace: Stack(
+          fit: StackFit.expand,
+          children: [
+            // ===== BACKGROUND IMAGE =====
+            Image.asset('assets/appbar.jpg', fit: BoxFit.cover),
+
+            // ===== DARK OVERLAY (để chữ nổi) =====
+            Container(color: Colors.black.withOpacity(0.45)),
+          ],
         ),
       ),
 
-      body: Padding(
-        padding: const EdgeInsets.all(20),
-        child: Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const Text(
-                'Nhập số giây cần đếm:',
-                style: TextStyle(fontSize: 18),
-              ),
-              const SizedBox(height: 8),
-              TextField(
-                controller: _controller,
-                keyboardType: TextInputType.number,
-                enabled: !_isRunning,
-                decoration: const InputDecoration(
-                  hintText: 'Ví dụ: 10',
-                  border: OutlineInputBorder(),
-                ),
-              ),
-              const SizedBox(height: 30),
-              Text(
-                _formattedTime,
-                style: const TextStyle(
-                  fontSize: 48,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.green,
-                ),
-              ),
-              const SizedBox(height: 30),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
+      body: Stack(
+        children: [
+          // ===== BACKGROUND IMAGE =====
+          Positioned.fill(
+            child: Image.asset('assets/background.jpg', fit: BoxFit.cover),
+          ),
+
+          // ===== DARK OVERLAY =====
+          Positioned.fill(
+            child: Container(color: Colors.black.withOpacity(0.55)),
+          ),
+
+          // ===== CONTENT =====
+          Center(
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
                 children: [
-                  ElevatedButton.icon(
-                    onPressed: _isRunning ? null : _startTimer,
-                    icon: const Icon(Icons.play_arrow),
-                    label: const Text('Bắt đầu'),
+                  // ===== TITLE =====
+                  const Text(
+                    'Nhập số giây cần đếm',
+                    style: TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.w600,
+                      color: Colors.white,
+                    ),
                   ),
-                  const SizedBox(width: 10),
-                  ElevatedButton.icon(
-                    onPressed: _resetTimer,
-                    icon: const Icon(Icons.refresh),
-                    label: const Text('Đặt lại'),
+
+                  const SizedBox(height: 12),
+
+                  // ===== INPUT =====
+                  TextField(
+                    controller: _controller,
+                    keyboardType: TextInputType.number,
+                    enabled: !_isRunning,
+                    style: const TextStyle(color: Colors.black),
+                    decoration: InputDecoration(
+                      hintText: 'Ví dụ: 10',
+                      filled: true,
+                      fillColor: Colors.white.withOpacity(0.95),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(14),
+                        borderSide: BorderSide.none,
+                      ),
+                    ),
+                  ),
+
+                  const SizedBox(height: 36),
+
+                  // ===== TIMER =====
+                  Text(
+                    _formattedTime,
+                    style: const TextStyle(
+                      fontSize: 56,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.greenAccent,
+                      letterSpacing: 2,
+                    ),
+                  ),
+
+                  const SizedBox(height: 36),
+
+                  // ===== BUTTONS =====
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      ElevatedButton.icon(
+                        onPressed: _isRunning ? null : _startTimer,
+                        icon: const Icon(Icons.play_arrow),
+                        label: const Text('Bắt đầu'),
+                        style: ElevatedButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 24,
+                            vertical: 14,
+                          ),
+                          backgroundColor: Colors.green,
+                          foregroundColor: Colors.white,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 14),
+                      ElevatedButton.icon(
+                        onPressed: _resetTimer,
+                        icon: const Icon(Icons.refresh),
+                        label: const Text('Đặt lại'),
+                        style: ElevatedButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 24,
+                            vertical: 14,
+                          ),
+                          backgroundColor: Colors.orange,
+                          foregroundColor: Colors.white,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),
-            ],
+            ),
           ),
-        ),
+        ],
       ),
     );
   }

@@ -43,28 +43,35 @@ class Lab3Page extends StatelessWidget {
       appBar: AppBar(
         centerTitle: true,
         elevation: 0,
+        backgroundColor: Colors.transparent,
+
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios_new),
-          color: Colors.white,
+          icon: const Icon(
+            Icons.arrow_back_ios_new,
+            color: Colors.white,
+            size: 20,
+          ),
           onPressed: () => Navigator.pop(context),
         ),
+
         title: const Text(
           'Lab 3 – Danh sách môn học',
           style: TextStyle(
-            color: Colors.white,
             fontWeight: FontWeight.bold,
-            fontSize: 18,
-            letterSpacing: 0.3,
+            color: Colors.white,
+            letterSpacing: 0.5,
           ),
         ),
-        flexibleSpace: Container(
-          decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              colors: [Colors.blue, Colors.indigo],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-            ),
-          ),
+
+        flexibleSpace: Stack(
+          fit: StackFit.expand,
+          children: [
+            // ===== BACKGROUND IMAGE =====
+            Image.asset('assets/appbar.jpg', fit: BoxFit.cover),
+
+            // ===== DARK OVERLAY (để chữ nổi) =====
+            Container(color: Colors.black.withOpacity(0.45)),
+          ],
         ),
       ),
 

@@ -10,37 +10,72 @@ class LoginPage extends StatelessWidget {
       appBar: AppBar(
         centerTitle: true,
         elevation: 0,
+        backgroundColor: Colors.transparent,
+
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios_new),
-          color: Colors.white,
+          icon: const Icon(
+            Icons.arrow_back_ios_new,
+            color: Colors.white,
+            size: 20,
+          ),
           onPressed: () => Navigator.pop(context),
         ),
+
         title: const Text(
           'Form Đăng nhập',
           style: TextStyle(
-            color: Colors.white,
             fontWeight: FontWeight.bold,
-            fontSize: 18,
-            letterSpacing: 0.4,
+            color: Colors.white,
+            letterSpacing: 0.5,
           ),
         ),
-        flexibleSpace: Container(
-          decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              colors: [Colors.blue, Colors.indigo],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-            ),
-          ),
+
+        flexibleSpace: Stack(
+          fit: StackFit.expand,
+          children: [
+            // ===== BACKGROUND IMAGE =====
+            Image.asset('assets/appbar.jpg', fit: BoxFit.cover),
+
+            // ===== DARK OVERLAY (để chữ nổi) =====
+            Container(color: Colors.black.withOpacity(0.45)),
+          ],
         ),
       ),
 
-      body: Container(
-        width: double.infinity,
-        height: double.infinity,
-        color: Colors.grey.shade200,
-        padding: const EdgeInsets.all(16),
-        child: const LoginForm(),
+      body: Stack(
+        children: [
+          // ===== BACKGROUND IMAGE =====
+          Positioned.fill(
+            child: Image.asset('assets/background.jpg', fit: BoxFit.cover),
+          ),
+
+          // ===== DARK OVERLAY =====
+          Positioned.fill(
+            child: Container(color: Colors.black.withOpacity(0.45)),
+          ),
+
+          // ===== LOGIN FORM =====
+          Center(
+            child: Container(
+              width: 420,
+              padding: const EdgeInsets.all(24),
+              margin: const EdgeInsets.symmetric(horizontal: 20),
+              decoration: BoxDecoration(
+                color: Colors.white.withOpacity(0.18),
+                borderRadius: BorderRadius.circular(24),
+                border: Border.all(color: Colors.white.withOpacity(0.25)),
+                boxShadow: const [
+                  BoxShadow(
+                    color: Colors.black38,
+                    blurRadius: 24,
+                    offset: Offset(0, 8),
+                  ),
+                ],
+              ),
+              child: const LoginForm(),
+            ),
+          ),
+        ],
       ),
     );
   }
